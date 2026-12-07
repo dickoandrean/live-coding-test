@@ -18,6 +18,7 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use App\Filament\Purchasing\Resources\PermintaanBarangNasionalResource\Pages\LaporanPbnPage;
 
 class PurchasingPanelProvider extends PanelProvider
 {
@@ -32,9 +33,11 @@ class PurchasingPanelProvider extends PanelProvider
                 'primary' => Color::Indigo,
             ])
             ->discoverResources(in: app_path('Filament/Purchasing/Resources'), for: 'App\\Filament\\Purchasing\\Resources')
-            ->discoverPages(in: app_path('Filament/Purchasing/Pages'), for: 'App\\Filament\\Purchasing\\Pages')
+            ->discoverPages(
+                in: app_path('Filament/Purchasing/Pages'), for: 'App\\Filament\\Purchasing\\Pages')
             ->pages([
                 Pages\Dashboard::class,
+                LaporanPbnPage::class,
             ])
             ->discoverWidgets(in: app_path('Filament/Purchasing/Widgets'), for: 'App\\Filament\\Purchasing\\Widgets')
             ->widgets([

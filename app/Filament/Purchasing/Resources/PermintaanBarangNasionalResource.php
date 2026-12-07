@@ -36,7 +36,7 @@ class PermintaanBarangNasionalResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn ($query) => $query->with(['outlet', 'requester', 'approver'])->withCount('items'))
+            ->modifyQueryUsing(fn($query) => $query->with(['outlet', 'requester', 'approver'])->withCount('items'))
             ->defaultSort('tanggal_permintaan', 'desc')
             ->columns([
                 Tables\Columns\TextColumn::make('nomor_pbn')
@@ -72,7 +72,7 @@ class PermintaanBarangNasionalResource extends Resource
                 Tables\Filters\SelectFilter::make('outlet_id')
                     ->label('Outlet')
                     ->relationship('outlet', 'name')
-                    ->visible(fn () => auth()->user()?->isManagerial() ?? false),
+                    ->visible(fn() => auth()->user()?->isManagerial() ?? false),
             ])
             ->actions([
                 Tables\Actions\ViewAction::make(),
@@ -119,7 +119,9 @@ class PermintaanBarangNasionalResource extends Resource
     {
         return [
             'index' => Pages\ListPermintaanBarangNasionals::route('/'),
+            'laporan-pbn' => Pages\LaporanPbnPage::route('/laporan-pbn'),
             'view' => Pages\ViewPermintaanBarangNasional::route('/{record}'),
+
         ];
     }
 }
