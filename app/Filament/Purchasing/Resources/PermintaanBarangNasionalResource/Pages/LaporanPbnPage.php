@@ -268,7 +268,7 @@ class LaporanPbnPage extends Page
 
         $model = $query->getModel();
 
-        $dateColumn = $model->qualifyColumn('created_at');
+        $dateColumn = $model->qualifyColumn('tanggal_permintaan');
         $outletColumn = $model->qualifyColumn('outlet_id');
         $statusColumn = $model->qualifyColumn('status');
 
@@ -331,7 +331,7 @@ class LaporanPbnPage extends Page
         $model = $query->getModel();
 
         return $query
-            ->latest($model->qualifyColumn('created_at'))
+            ->latest($model->qualifyColumn('tanggal_permintaan'))
             ->orderByDesc($model->getQualifiedKeyName())
             ->paginate(20);
     }
